@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background-color: #f8f5f2;
+  color: #3a2a24;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(200, 155, 60, 0.08), transparent 45%),
+    radial-gradient(circle at 90% 90%, rgba(111, 78, 55, 0.08), transparent 40%);
+  background-attachment: fixed;
+}
+
+*::selection {
+  background-color: #c89b3c;
+  color: #4e342e;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-medium
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2
+           focus:ring-offset-cream disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-espresso text-cream hover:bg-coffee hover:shadow-soft
+           focus:ring-caramel active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply btn bg-cream text-espresso border border-latte hover:bg-latte/40
+           focus:ring-latte active:scale-[0.98];
+  }
+  .btn-danger {
+    @apply btn bg-danger text-cream hover:opacity-90 focus:ring-danger/50 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-espresso hover:bg-latte/40 focus:ring-latte;
+  }
+
+  .field-label {
+    @apply block text-sm font-medium text-espresso mb-1.5;
+  }
+  .field-input {
+    @apply block w-full rounded-xl border border-latte bg-white px-4 py-2.5 text-espresso
+           placeholder:text-espresso/40 shadow-sm transition-colors
+           focus:border-caramel focus:outline-none focus:ring-2 focus:ring-caramel/30;
+  }
+  .field-textarea {
+    @apply field-input min-h-[110px] resize-y;
+  }
+  .field-error {
+    @apply mt-1 text-xs font-medium text-danger;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-card border border-latte/60;
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(215, 204, 200, 0.35) 0%,
+      rgba(215, 204, 200, 0.7) 50%,
+      rgba(215, 204, 200, 0.35) 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+}

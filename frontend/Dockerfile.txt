@@ -1,0 +1,30 @@
+# ---------- Build stage ----------
+FROM node:20-alpine AS build
+WORKDIR /workspace
+
+# Install deps first (cached layer)
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile
+
+# Build the app.
+# VITE_API_BASE_URL is inlined at build time — pass it via --build-arg.
+ARG VITE_API_BASE_URL
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+
+COPY . .
+RUN yarn build
+
+# ---------- Runtime stage (nginx) ----------
+FROM nginx:1.27-alpine
+
+# SPA-aware nginx config with runtime-configurable $PORT
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+
+COPY --from=build /workspace/dist /usr/share/nginx/html
+
+ENV PORT=8080
+EXPOSE 8080
+
+# Render injects $PORT — the official nginx image will render templates
+# from /etc/nginx/templates via envsubst on startup.
+CMD ["nginx", "-g", "daemon off;"]
