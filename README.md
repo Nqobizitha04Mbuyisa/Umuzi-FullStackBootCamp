@@ -1,5 +1,8 @@
 # Coffee Brew Log ☕
 
+
+Open [https://umuzi-fullstackbootcamp-1.onrender.com]
+
 A production-quality full-stack coffee brewing journal. Log every pour-over,
 espresso and press pot recipe, dial in ratios, rate the cup and search or
 filter past brews to build a repeatable coffee ritual.
@@ -75,9 +78,6 @@ export $(grep -v '^#' .env | xargs)   # or use direnv / dotenv-cli
 ./mvnw -DskipTests package   # or: mvn -DskipTests package
 java -jar target/coffee-brew-log.jar
 ```
-
-The API is available at [http://localhost:8080/api/brews](http://localhost:8080/api/brews).
-
 ### 3. Frontend
 
 ```bash
@@ -86,8 +86,6 @@ cp .env.example .env         # then set VITE_API_BASE_URL to your backend URL
 yarn install                 # or: npm install
 yarn dev                     # or: npm run dev
 ```
-
-Open [http://localhost:5173](http://localhost:5173).
 
 ## REST API
 
